@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://dhonavqlbymat" path="res://resources/item/weapon/basic_sword.tres" id="6_osun5"]
 [ext_resource type="PackedScene" uid="uid://csrbn4wplt821" path="res://scenes/ui/inventory/inventory_dialog.tscn" id="6_u3dv3"]
 [ext_resource type="Script" uid="uid://dme6ngphhmh3n" path="res://scripts/player/inventory/equipped_slot_hud.gd" id="6_uhfei"]
+[ext_resource type="FontFile" uid="uid://byfooqaecvv1k" path="res://assets/fonts/AncientWynnic-Regular.ttf" id="6_wlodw"]
 [ext_resource type="Resource" uid="uid://pilgxfeqd1jh" path="res://resources/item/consumable/health_potion.tres" id="8_wjyk4"]
 [ext_resource type="PackedScene" uid="uid://cgwa3s4trpkci" path="res://scenes/ui/status_dialog.tscn" id="11_y2m6h"]
 
@@ -35,6 +36,11 @@ glow_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lhdc"]
 albedo_texture = ExtResource("1_suhu5")
 uv1_triplanar = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_wjyk4"]
+font = ExtResource("6_wlodw")
+font_size = 64
+font_color = Color(0.45713317, 0.036755007, 0.078203626, 1)
 
 [node name="world" type="Node3D" unique_id=186616731]
 script = ExtResource("1_w5816")
@@ -178,5 +184,31 @@ grow_horizontal = 2
 grow_vertical = 2
 player = NodePath("../../player")
 
+[node name="DeathScreen" type="Panel" parent="SubViewportContainer/SubViewport/UIRoot" unique_id=2113005331]
+visible = false
+modulate = Color(1, 1, 1, 0.42745098)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/UIRoot/DeathScreen" unique_id=1473823081]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "DEATH"
+label_settings = SubResource("LabelSettings_wjyk4")
+
+[connection signal="died" from="SubViewportContainer/SubViewport/player" to="SubViewportContainer/SubViewport/UIRoot" method="_on_player_died"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/UIRoot/ui_hub/HBoxContainer/VBoxContainer/StatsButton" to="SubViewportContainer/SubViewport/UIRoot" method="_on_stats_button_pressed"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/UIRoot/ui_hub/HBoxContainer/VBoxContainer/InventoryButton" to="SubViewportContainer/SubViewport/UIRoot" method="_on_inventory_button_pressed"]

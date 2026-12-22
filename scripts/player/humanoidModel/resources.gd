@@ -31,8 +31,8 @@ func can_be_paid(move : Move) -> bool:
 
 func lose_health(amount : float):
 	if not god_mode:
-		health -= amount
-		if health < 1:
+		health = maxf(health - amount, 0.0)
+		if health <= 0.0 and model.current_move.move_name != "death":
 			model.current_move.try_force_move("death")
 
 func gain_health(amount : float):

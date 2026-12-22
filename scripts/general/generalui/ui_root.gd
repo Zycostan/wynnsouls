@@ -6,11 +6,14 @@ extends CanvasLayer
 @onready var inventory_dialog = %InventoryDialog as InventoryDialog
 @onready var equipped_slot = %EquippedSlot as EquippedSlotHud
 @onready var ui_hub: Panel = $ui_hub
+@onready var death_screen: Panel = $DeathScreen
+
 
 func _ready() -> void:
 	equipped_slot.bind(player.inventory)
 	inventory_dialog.item_activated.connect(player.toggle_equip)
 	equipped_slot.activated.connect(player.toggle_equip)
+	player.died.connect(_on_player_died)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("mouse_mode_switch"):
@@ -37,3 +40,9 @@ func _on_stats_button_pressed() -> void:
 		status_dialog.hide()
 	else:
 		status_dialog.show()
+
+
+func _on_player_died() -> void:
+	death_screen.show()
+	await get_tree().create_timer(3.5).timeout
+	death_screen.hide()
